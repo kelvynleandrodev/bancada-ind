@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANCADA IND — Ferramentas Industriais, Instrumentação &amp; Curadoria Mercado Livre</title>
+  <meta name="description" content="Portal técnico de manutenção industrial com dicas práticas, notícias do setor e curadoria de multímetros, câmeras térmicas, torquímetros e equipamentos profissionais no Mercado Livre." />
+  <meta property="og:title" content="BANCADA IND — Curadoria Técnica &amp; Manutenção Industrial" />
+  <meta property="og:description" content="Guias práticos de campo, notícias de manutenção preditiva e seleção de ferramentas industriais no Mercado Livre." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0f0a'/%3E%3Cpath d='M16 5l2.7 7.8L26.5 16l-7.8 2.7L16 26.5l-2.7-7.8L5.5 16l7.8-2.7z' fill='%23c4ec52'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- FUNDO ANIMADO DE PARQUES INDUSTRIAIS EM REVEZAMENTO -->
+  <div class="scene-backdrop" aria-hidden="true">
+    <canvas id="scene-canvas"></canvas>
+    <div class="scene-scrim"></div>
+  </div>
+
+  <!-- BOTÃO DE RETORNO QUANDO EM MODO CINEMA -->
+  <button id="exit-cinema-btn" class="exit-cinema-btn" type="button" hidden>
+    <span>Mostrar interface</span>
+  </button>
+
+  <div id="app-shell" class="app-shell">
+    <!-- TOPO MINIMALISTA (INSPIRADO EM REFERÊNCIA) -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <a href="#inicio" class="brand" id="brand-logo" aria-label="BANCADA IND início">
+            <span class="brand-main">BANCADA</span><span class="brand-accent">IND</span>
+          </a>
+          <nav class="nav-pills" aria-label="Navegação principal">
+            <button type="button" class="nav-pill active" data-nav="inicio" id="nav-inicio">Início</button>
+            <button type="button" class="nav-pill" data-nav="product" id="nav-produtos">Catálogo ML</button>
+            <button type="button" class="nav-pill" data-nav="tip" id="nav-dicas">Dicas</button>
+            <button type="button" class="nav-pill" data-nav="news" id="nav-noticias">Notícias</button>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" id="open-search-btn" title="Buscar ferramentas ou artigos" aria-label="Buscar">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+          </button>
+          <button type="button" class="icon-btn" id="open-saved-btn" title="Salvos na bancada" aria-label="Itens salvos">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            <span class="icon-badge" id="saved-count" hidden>0</span>
+          </button>
+          <button type="button" class="icon-btn" id="open-login-btn" title="Área do técnico (prévia)" aria-label="Área do técnico">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <!-- HERO: ÁREA SUPERIOR ABERTA PARA DESTACAR A ANIMAÇÃO DO PARQUE INDUSTRIAL -->
+      <section class="hero-stage" aria-label="Destaque principal e parques industriais">
+        <div class="hero-viewport-window">
+          <div class="scene-live-hud">
+            <span class="scene-hud-index" id="scene-hud-index">CENA 01 / 04</span>
+            <span class="scene-hud-sep">•</span>
+            <span class="scene-hud-status" id="scene-hud-status">A → B · Ponte rolante em operação</span>
+          </div>
+          <button type="button" class="cinema-toggle-btn" id="cinema-toggle-btn" title="Ocultar cards para apreciar a animação do parque industrial">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span>Ver fundo</span>
+          </button>
+        </div>
+
+        <!-- CARD PRINCIPAL DO HERO (INSPIRADO EM MESTRES PLAY, TRADUZIDO PARA INDÚSTRIA) -->
+        <div class="hero-dock">
+          <div class="hero-cover">
+            <img id="hero-poster-img" src="assets/poster_medicao.jpg" alt="Multímetro True RMS e alicate amperímetro industrial" />
+            <div class="hero-cover-label">
+              <span>CURADORIA</span>
+              <strong>TRUE RMS</strong>
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="eyebrow">PORTAL TÉCNICO • AFILIADO MERCADO LIVRE</p>
+            <h1>Ferramentas e diagnóstico para quem mantém a indústria rodando</h1>
+            <p class="hero-subtitle">
+              Guias práticos de manutenção, notícias do setor e seleção de instrumentos profissionais
+              encontrados no Mercado Livre — pronto para gerar autoridade no LinkedIn.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-lime" id="hero-cta-catalog">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span>Explorar Catálogo ML</span>
+              </button>
+              <button type="button" class="btn-ghost" id="hero-cta-affiliate">
+                Configurar Links &amp; LinkedIn
+              </button>
+            </div>
+          </div>
+
+          <!-- CONTROLADOR DE REVEZAMENTO DOS PARQUES INDUSTRIAIS -->
+          <div class="scene-switcher" aria-label="Alternar parques industriais de fundo">
+            <div class="scene-switcher-head">
+              <span class="scene-switcher-label">PARQUES EM REVEZAMENTO</span>
+              <div class="scene-controls">
+                <button type="button" class="mini-ctrl" id="scene-play-btn" title="Pausar/retomar animação" aria-label="Pausar ou retomar animação">
+                  <svg id="play-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                </button>
+                <button type="button" class="mini-ctrl" id="scene-next-btn" title="Próximo parque industrial" aria-label="Próxima cena">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+            <div class="scene-list" id="scene-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAIXA DE MÉTRICAS / PROPOSTA DE VALOR COMPACTA -->
+      <section class="highlights-strip" aria-label="Resumo do catálogo">
+        <div class="highlight-item">
+          <span class="highlight-value" id="stat-products">16</span>
+          <span class="highlight-label">Produtos reais do ML</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-value" id="stat-articles">7</span>
+          <span class="highlight-label">Dicas &amp; notícias 2026</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-value">4</span>
+          <span class="highlight-label">Cenários animados</span>
+        </div>
+        <div class="highlight-item">
+          <span class="highlight-value">24h</span>
+          <span class="highlight-label">Janela de clique ML</span>
+        </div>
+      </section>
+
+      <!-- TRILHAS INDUSTRIAIS (CARROSSEL VERTICAL INSPIRADO EM "MÓDULOS") -->
+      <section class="tracks-section" id="catalogo" aria-label="Trilhas industriais">
+        <div class="section-head">
+          <h2>Trilhas Industriais</h2>
+          <p class="section-hint">Selecione um setor para ver instrumentos no Mercado Livre, guias e notícias</p>
+        </div>
+        <div class="tracks-grid" id="tracks-grid"></div>
+      </section>
+
+      <!-- PAINEL EXPANDIDO DA TRILHA SELECIONADA (INSPIRADO NA LISTA DE AULAS) -->
+      <section class="panel-wrapper" aria-label="Conteúdo da trilha selecionada">
+        <div class="panel-pointer" id="panel-pointer" aria-hidden="true"></div>
+        <div class="module-panel" id="module-panel">
+          <div class="module-panel-head">
+            <div>
+              <p class="eyebrow" id="panel-eyebrow">TRILHA 01</p>
+              <h2 id="panel-title">Medição &amp; Elétrica</h2>
+              <p class="panel-desc" id="panel-desc"></p>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filtrar itens">
+              <button type="button" class="filter-tab active" data-filter="all" id="tab-all">Todos</button>
+              <button type="button" class="filter-tab" data-filter="product" id="tab-product">Produtos ML</button>
+              <button type="button" class="filter-tab" data-filter="tip" id="tab-tip">Dicas</button>
+              <button type="button" class="filter-tab" data-filter="news" id="tab-news">Notícias</button>
+            </div>
+          </div>
+
+          <div class="module-rows" id="module-rows"></div>
+        </div>
+      </section>
+
+      <!-- RADAR EDITORIAL (TODOS OS GUIAS & NOTÍCIAS EM DESTAQUE) -->
+      <section class="editorial-section" id="editorial" aria-label="Dicas e notícias do setor">
+        <div class="section-head">
+          <h2>Dicas de Bancada &amp; Radar Industrial</h2>
+          <p class="section-hint">Conteúdo técnico pronto para gerar tráfego qualificado no LinkedIn</p>
+        </div>
+        <div class="editorial-grid" id="editorial-grid"></div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ COM TRANSPARÊNCIA DE AFILIADO -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div>
+          <div class="brand footer-brand">
+            <span class="brand-main">BANCADA</span><span class="brand-accent">IND</span>
+          </div>
+          <p class="footer-copy">
+            Portal demonstrativo para curadoria de ferramentas industriais, dicas práticas de manutenção e divulgação estratégica via LinkedIn.
+          </p>
+        </div>
+        <div class="footer-disclosure">
+          <strong>Transparência de Afiliado:</strong> Links marcados com “Ver no ML” apontam para anúncios e catálogos reais encontrados no Mercado Livre Brasil. Ao configurar seu link <code>meli.la</code> no painel do projeto, compras qualificadas feitas em até 24h após o clique podem gerar comissão sem custo adicional ao comprador. Preços exibidos são apenas referências de pesquisa (dez/2026) sujeitas a alteração.
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- BOTÃO FLUTUANTE LIMA (INSPIRADO NA REFERÊNCIA) → PAINEL AFILIADO & LINKEDIN -->
+  <button type="button" class="fab-lime" id="fab-hub-btn" title="Painel de Afiliado Mercado Livre &amp; Gerador de Posts LinkedIn" aria-label="Abrir painel de afiliado e LinkedIn">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z"></path></svg>
+  </button>
+
+  <!-- MODAL DE BUSCA GLOBAL -->
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <div class="modal-card modal-wide" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="modal-head">
+        <h3 id="search-title">Buscar no catálogo, dicas e notícias</h3>
+        <button type="button" class="modal-close" data-close="search-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+        <input type="search" id="global-search-input" placeholder="Ex.: Fluke, Minipa, torquímetro, termografia, CAT III, vibração..." autocomplete="off" />
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE LEITURA (DICA / NOTÍCIA) -->
+  <div class="modal-backdrop" id="reader-modal" hidden>
+    <div class="modal-card modal-reader" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+      <div class="modal-head">
+        <span class="eyebrow" id="reader-eyebrow">DICA TÉCNICA</span>
+        <button type="button" class="modal-close" data-close="reader-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="reader-content"></div>
+    </div>
+  </div>
+
+  <!-- DRAWER: PAINEL DO AFILIADO MERCADO LIVRE & GERADOR DE POST LINKEDIN -->
+  <div class="drawer-backdrop" id="hub-drawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="hub-title">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">FERRAMENTA DO OPERADOR</p>
+          <h3 id="hub-title">Afiliado ML &amp; LinkedIn</h3>
+        </div>
+        <button type="button" class="modal-close" data-close="hub-drawer" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab active" data-drawer-tab="links" id="dtab-links">Links meli.la</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="linkedin" id="dtab-linkedin">Post LinkedIn</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="saved" id="dtab-saved">Salvos</button>
+      </div>
+
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL: ÁREA DO TÉCNICO (INSPIRADO NA TELA DE LOGIN ESCURA COM HALO) -->
+  <div class="modal-backdrop" id="login-modal" hidden>
+    <div class="login-shell" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <div class="login-halo" aria-hidden="true"></div>
+      <div class="login-card">
+        <button type="button" class="modal-close login-close" data-close="login-modal" aria-label="Fechar">✕</button>
+        <div class="brand login-brand">
+          <span class="brand-main">BANCADA</span><span class="brand-accent">IND</span>
+        </div>
+        <h3 id="login-title">Área do Técnico</h3>
+        <p class="login-sub">Acesse com seu e-mail para salvar ferramentas, listas de compras e rascunhos de postagem.</p>
+        <form id="demo-login-form" class="login-form">
+          <label>
+            <span>Email</span>
+            <input type="email" id="login-email" placeholder="voce@industria.com.br" required />
+          </label>
+          <label>
+            <span>Senha</span>
+            <input type="password" id="login-pass" placeholder="Prévia demonstrativa" required />
+          </label>
+          <button type="submit" class="btn-white-full">Entrar (modo prévia)</button>
+        </form>
+        <p class="login-note">Prévia estática local: o acesso não exige servidor e salva suas preferências no navegador.</p>
+        <p class="login-status" id="login-status" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE CONFIRMAÇÃO -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="engine/scenes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -3,300 +3,398 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0d10" />
-  <title>BANCADA IND — Ferramentas industriais, manutenção &amp; curadoria Mercado Livre</title>
-  <meta name="description" content="Dicas práticas de manutenção industrial, notícias do setor e curadoria de multímetros, câmeras térmicas, torquímetros e equipamentos profissionais no Mercado Livre." />
-  <meta property="og:title" content="BANCADA IND — Ferramentas que aguentam o chão de fábrica" />
-  <meta property="og:description" content="Guias técnicos de bancada, notícias da indústria e produtos reais do Mercado Livre prontos para afiliação e divulgação no LinkedIn." />
+  <meta name="theme-color" content="#121519" />
+  <title>BANCADA IND — Índice Técnico de Ferramentas, Manutenção &amp; Curadoria ML</title>
+  <meta name="description" content="Publicação técnica de manutenção industrial com catálogo comparável de produtos reais do Mercado Livre, calculadora de retorno contra parada de máquina, guias práticos e estúdio LinkedIn." />
+  <meta property="og:title" content="BANCADA IND — Índice Técnico de Manutenção Industrial" />
+  <meta property="og:description" content="Especificações reais, comparativo lado a lado, guias de campo e curadoria do Mercado Livre Brasil." />
   <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23ff7a24' stroke-width='2.6'/%3E%3Ccircle cx='16' cy='16' r='2.8' fill='%23ffc46b'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121519'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23e8a317' stroke-width='2.5'/%3E%3Cpath d='M10 16h12M16 10v12' stroke='%23f2f1ec' stroke-width='2.2'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62.5..125,400..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- TOPO FLUTUANTE EM 3 COLUNAS (WORDMARK · PÍLULA CENTRAL · LINKEDIN) -->
-  <header class="topo" id="topbar">
-    <a href="#inicio" class="marca" aria-label="BANCADA IND início">
-      <span>BANCADA</span><span class="marca-dot">.</span><span class="marca-sub">IND</span>
-    </a>
+  <!-- FAIXA SUPERIOR DE TELEMETRIA / EDIÇÃO -->
+  <div class="ticker-bar" aria-label="Status da edição">
+    <div class="ticker-inner">
+      <div class="ticker-left">
+        <span class="ticker-tag">EDIÇÃO DEZ/2026</span>
+        <span class="ticker-sep">/</span>
+        <span>CURADORIA TÉCNICA · MERCADO LIVRE BRASIL</span>
+      </div>
+      <div class="ticker-right">
+        <span id="ticker-scene">CENA 01 — PONTE ROLANTE A → B</span>
+      </div>
+    </div>
+  </div>
 
-    <nav class="abas" aria-label="Navegação principal">
-      <a href="#inicio" class="aba ativa" data-nav="inicio">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
-        <span>Início</span>
+  <!-- CABEÇALHO ARQUITETÔNICO FULL-WIDTH (ESTILO MANUAL TÉCNICO) -->
+  <header class="masthead" id="masthead">
+    <div class="masthead-inner">
+      <a href="#inicio" class="wordmark" aria-label="BANCADA IND início">
+        <span class="wm-box">BI</span>
+        <span class="wm-text">
+          <strong>BANCADA IND</strong>
+          <small>MANUTENÇÃO &amp; INSTRUMENTAÇÃO</small>
+        </span>
       </a>
-      <a href="#trilhas" class="aba" data-nav="trilhas">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M8 2v4M16 2v4M3 10h18"></path></svg>
-        <span>Trilhas</span>
-      </a>
-      <a href="#produtos" class="aba" data-nav="produtos">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"></path><path d="M9 7V5a3 3 0 0 1 6 0v2"></path></svg>
-        <span>Produtos</span>
-      </a>
-      <a href="#editorial" class="aba" data-nav="editorial">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"></path><path d="M8 9h8M8 13h8M8 17h5"></path></svg>
-        <span>Guias</span>
-      </a>
-      <a href="#operacao" class="aba" data-nav="operacao">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-        <span>Afiliado</span>
-      </a>
-    </nav>
 
-    <div class="topo-dir">
-      <button type="button" class="bt bt-vidro bt-compacto" id="open-search-btn" title="Buscar ferramenta ou guia" aria-label="Buscar">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
-      </button>
-      <button type="button" class="bt bt-li" id="open-linkedin-btn" title="Abrir gerador de posts para LinkedIn">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M6.94 8.5H3.56V19h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 12.66c0-3.15-1.68-4.62-3.93-4.62-1.81 0-2.62.99-3.07 1.69V8.5H10.1c.04.92 0 10.5 0 10.5h3.34v-5.86c0-.31.02-.63.12-.85.25-.63.82-1.28 1.78-1.28 1.26 0 1.76.96 1.76 2.37V19h3.34v-6.34z"></path></svg>
-        <span>LinkedIn</span>
-      </button>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#catalogo" class="nav-link">Catálogo Técnico</a>
+        <a href="#roi" class="nav-link">Cálculo de Parada</a>
+        <a href="#diario" class="nav-link">Guias &amp; Notícias</a>
+        <a href="#estacao" class="nav-link">Estação meli.la</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button type="button" class="btn-outline-dark" id="open-saved-btn">
+          <span>Salvos [<span id="saved-count">0</span>]</span>
+        </button>
+        <a href="#estacao" class="btn-solid-ink">Estúdio LinkedIn</a>
+      </div>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- HERO FULL-BLEED: PARQUES INDUSTRIAIS ANIMADOS LIVRES DE CAIXAS -->
-    <section class="hero" aria-label="Destaque e parques industriais em revezamento">
-      <div class="hero-canvas-wrap" aria-hidden="true">
+    <!-- HERO: JANELA DE PARQUE INDUSTRIAL FULL-BLEED + RÉGUA SCADA NA BASE -->
+    <section class="hero-frame" aria-label="Parques industriais animados">
+      <div class="hero-stage-canvas">
         <canvas id="scene-canvas"></canvas>
-        <div class="hero-scrim"></div>
+        <div class="hero-edge-shade" aria-hidden="true"></div>
+        <button type="button" class="exit-cinema-btn" id="exit-cinema-btn" hidden>Voltar ao site</button>
+
+        <!-- MARCADOR DISCRETO NO CANTO SUPERIOR DIREITO -->
+        <div class="hero-top-controls" id="hero-top-controls">
+          <span class="hud-readout" id="scene-hud-status">A → B · Içando carga (4,2 t)</span>
+          <button type="button" class="hud-btn" id="scene-play-btn" title="Pausar/Retomar animação">Pausar</button>
+          <button type="button" class="hud-btn" id="scene-next-btn" title="Próxima cena">Próxima →</button>
+          <button type="button" class="hud-btn" id="cinema-toggle-btn" title="Ver só o parque industrial">Tela cheia</button>
+        </div>
       </div>
 
-      <button type="button" class="exit-cinema-btn" id="exit-cinema-btn" hidden>Mostrar textos</button>
-
-      <div class="hero-dentro" id="hero-ui">
-        <div class="hero-txt">
-          <p class="hero-kicker" id="scene-hud-status">Cena 01 / 04 · Ponte rolante A → B</p>
-          <h1>Ferramentas que aguentam o chão de fábrica</h1>
-          <p class="hero-sub">
-            Multímetros, termografia, torque e diagnóstico industrial. Só produto real do Mercado Livre, acompanhado de guia prático e contexto para o LinkedIn.
+      <!-- RÉGUA DE COMANDO FLUSH NA BASE DO HERO (GRADED HAIRLINE GRID) -->
+      <div class="command-strip" id="command-strip">
+        <div class="cmd-lead">
+          <p class="cmd-eyebrow">ÍNDICE DE ENGENHARIA &amp; COMPRAS B2B</p>
+          <h1>Ferramentas reais, especificações verificáveis e critério de campo.</h1>
+          <p class="cmd-sub">
+            Referência aberta de multímetros, termografia, torque e bancada no Mercado Livre — pensada para apoiar diagnósticos industriais e conteúdo técnico no LinkedIn.
           </p>
-          <div class="hero-acoes">
-            <a href="#produtos" class="bt bt-brasa">Ver os produtos</a>
-            <a href="#editorial" class="bt bt-vidro">Ler guias técnicos</a>
+          <div class="cmd-ctas">
+            <a href="#catalogo" class="btn-ochre">Abrir catálogo comparável ↓</a>
+            <a href="#diario" class="btn-wire-light">Ler guias práticos</a>
           </div>
         </div>
-      </div>
 
-      <!-- RÉGUA INFERIOR DE REVEZAMENTO DOS 4 PARQUES INDUSTRIAIS -->
-      <div class="cena-barra" id="cena-barra" role="region" aria-label="Alternar parques industriais animados">
-        <div class="cena-tabs" id="scene-list"></div>
-        <div class="cena-controles">
-          <button type="button" class="mini-bt" id="scene-play-btn" title="Pausar ou retomar animação" aria-label="Pausar ou retomar">
-            <svg id="play-icon" viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
-          </button>
-          <button type="button" class="mini-bt" id="scene-next-btn" title="Próximo parque industrial" aria-label="Próxima cena">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-          <button type="button" class="mini-bt mini-bt-txt" id="cinema-toggle-btn" title="Esconder textos para ver o fundo em tela cheia">
-            <span>Ver fundo</span>
-          </button>
+        <div class="cmd-scenes" role="region" aria-label="Selecionar cena do parque industrial">
+          <div class="cmd-scenes-label">
+            <span>REVEZAMENTO DE CENAS</span>
+            <span class="mono" id="cmd-counter">01 / 04</span>
+          </div>
+          <div class="cmd-scene-grid" id="scene-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- TRILHAS / SETORES: TRILHO HORIZONTAL COM BRILHO POR CATEGORIA -->
-    <section class="bloco" id="trilhas" aria-label="Trilhas industriais">
-      <div class="cabeca">
-        <h2>Trilhas por área</h2>
-        <a href="#produtos" class="link-ambar" id="link-ver-todos">Ver os 18 produtos</a>
+    <!-- FAIXA DE ÍNDICE RÁPIDO (NÚMEROS EM PAPEL TÉCNICO) -->
+    <section class="index-strip" aria-label="Resumo do acervo">
+      <div class="index-cell">
+        <span class="idx-num" id="stat-products">18</span>
+        <span class="idx-label">Instrumentos e kits catalogados no Mercado Livre Brasil</span>
       </div>
-      <div class="trilho" id="tracks-rail"></div>
-    </section>
-
-    <!-- CONVITE COMUNIDADE / LINKEDIN (EM TOM HONETO E DIRETO) -->
-    <section class="bloco" aria-label="Conteúdo técnico no LinkedIn">
-      <div class="convite convite-azul">
-        <div class="convite-txt">
-          <h2>Dicas de bancada direto no LinkedIn</h2>
-          <p>Em vez de jogar link de venda solto no feed, eu publico o problema real, o diagnóstico em campo e deixo a lista organizada aqui. Zero spam.</p>
-        </div>
-        <button type="button" class="bt bt-azul" id="banner-li-btn">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.94 8.5H3.56V19h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 12.66c0-3.15-1.68-4.62-3.93-4.62-1.81 0-2.62.99-3.07 1.69V8.5H10.1c.04.92 0 10.5 0 10.5h3.34v-5.86c0-.31.02-.63.12-.85.25-.63.82-1.28 1.78-1.28 1.26 0 1.76.96 1.76 2.37V19h3.34v-6.34z"></path></svg>
-          <span>Gerar post pronto</span>
-        </button>
+      <div class="index-cell">
+        <span class="idx-num">05</span>
+        <span class="idx-label">Disciplinas: Elétrica, Mecânica, Preditiva, Eletrônica e Rede</span>
+      </div>
+      <div class="index-cell">
+        <span class="idx-num" id="stat-articles">07</span>
+        <span class="idx-label">Guias práticos de bancada e notícias recentes de 2026</span>
+      </div>
+      <div class="index-cell">
+        <span class="idx-num">24h</span>
+        <span class="idx-label">Janela oficial de atribuição do Programa de Afiliados ML</span>
       </div>
     </section>
 
-    <!-- FAIXA ESCURA DE ASSINATURA: DIAGNÓSTICO EM CAMPO + MOSTRADOR ANALÓGICO -->
-    <section class="faixa-marca" aria-label="Diagnóstico em campo">
-      <div class="faixa-listras" aria-hidden="true">
-        <span style="background:#ff6a1a"></span>
-        <span style="background:#f2be2c"></span>
-        <span style="background:#2b5d8c"></span>
-        <span style="background:#1f8a3e"></span>
-      </div>
-      <div class="faixa-dentro">
-        <div class="mostrador-wrap" aria-hidden="true">
-          <svg class="mostrador" viewBox="0 0 340 220" width="340" height="220">
-            <defs>
-              <radialGradient id="dialBg" cx="50%" cy="76%" r="72%">
-                <stop offset="0%" stop-color="#221911" />
-                <stop offset="72%" stop-color="#111210" />
-                <stop offset="100%" stop-color="#090a0b" />
-              </radialGradient>
-            </defs>
-            <path d="M 22 192 A 148 148 0 0 1 318 192 L 296 204 L 44 204 Z" fill="url(#dialBg)" stroke="#33373d" stroke-width="2" />
-            <!-- Arcos de escala: verde ok, âmbar atenção, vermelho sobrecarga -->
-            <path d="M 52 178 A 120 120 0 0 1 170 60" fill="none" stroke="#3ddc7c" stroke-width="8" stroke-linecap="round" opacity="0.82" />
-            <path d="M 176 60 A 120 120 0 0 1 258 102" fill="none" stroke="#f2be2c" stroke-width="8" stroke-linecap="round" opacity="0.88" />
-            <path d="M 263 108 A 120 120 0 0 1 288 178" fill="none" stroke="#ff4e2d" stroke-width="8" stroke-linecap="round" opacity="0.9" />
-            <!-- Marcações -->
-            <g id="dial-ticks" stroke="#ded3bb" stroke-width="2" opacity="0.72"></g>
-            <text x="170" y="128" text-anchor="middle" fill="#f5e8cd" font-family="Archivo, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">TRUE RMS · CAT III</text>
-            <text x="170" y="150" text-anchor="middle" fill="#ffc46b" font-family="ui-monospace, monospace" font-size="13" id="dial-readout">382 V~</text>
-            <!-- Ponteiro vivo -->
-            <g id="dial-needle" style="transform-origin: 170px 186px; transform: rotate(8deg); transition: transform 0.8s cubic-bezier(.22,1,.36,1);">
-              <line x1="170" y1="186" x2="170" y2="70" stroke="#ff6a1a" stroke-width="4" stroke-linecap="round" />
-              <circle cx="170" cy="186" r="11" fill="#181a1c" stroke="#ffc46b" stroke-width="3" />
-            </g>
-          </svg>
+    <!-- SEÇÃO PRINCIPAL 01: MESA DE ESPECIFICAÇÃO (FILTROS LATERAIS + FICHAS/TABELA + COMPARADOR) -->
+    <section class="paper-section" id="catalogo" aria-label="Catálogo Técnico Mercado Livre">
+      <div class="section-bar">
+        <div>
+          <span class="sec-code">SEÇÃO 01</span>
+          <h2>Catálogo Técnico &amp; Comparativo</h2>
         </div>
+        <div class="view-switch" role="group" aria-label="Alternar visualização">
+          <button type="button" class="view-btn active" data-view="grid" id="view-grid-btn">Fichas</button>
+          <button type="button" class="view-btn" data-view="table" id="view-table-btn">Tabela técnica</button>
+        </div>
+      </div>
 
-        <div class="faixa-txt">
-          <h2>CHÃO DE FÁBRICA</h2>
-          <p>
-            Antes de condenar um inversor, rolamento ou contator, meça direito. Aqui cada equipamento indicado vem ligado a uma norma, uma aplicação real de manutenção e a faixa de referência encontrada no Mercado Livre.
+      <div class="catalog-layout">
+        <!-- BARRA LATERAL DE FILTROS -->
+        <aside class="filter-rail" aria-label="Filtros do catálogo">
+          <div class="filter-block">
+            <label for="catalog-search" class="filter-title">BUSCAR MODELO / NORMA</label>
+            <input type="search" id="catalog-search" class="draft-input" placeholder="Ex.: Fluke, CAT III, IP65..." autocomplete="off" />
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-title">DISCIPLINA</span>
+            <div class="filter-list" id="area-filters"></div>
+          </div>
+
+          <div class="filter-block">
+            <label for="price-filter" class="filter-title">FAIXA DE REFERÊNCIA</label>
+            <select id="price-filter" class="draft-select">
+              <option value="all">Qualquer valor</option>
+              <option value="entry">Até R$ 700</option>
+              <option value="mid">R$ 700 – R$ 2.500</option>
+              <option value="pro">Acima de R$ 2.500</option>
+            </select>
+          </div>
+
+          <div class="filter-block filter-note">
+            <span class="filter-title">CRITÉRIO DE CURADORIA</span>
+            <p>
+              Links apontam para páginas e listagens reais do Mercado Livre Brasil (dez/2026). Marque até <strong>3 itens</strong> para comparar especificações lado a lado.
+            </p>
+          </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL DO CATÁLOGO -->
+        <div class="catalog-main">
+          <div class="catalog-meta-line">
+            <span id="result-count" class="mono">Exibindo 18 de 18 registros</span>
+            <button type="button" class="text-link-btn" id="reset-filters-btn">Limpar filtros</button>
+          </div>
+          <div id="catalog-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 02: CALCULADORA DE PARADA DE MÁQUINA VS. FERRAMENTA -->
+    <section class="roi-section" id="roi" aria-label="Calculadora de retorno sobre parada">
+      <div class="section-bar section-bar-ruled">
+        <div>
+          <span class="sec-code">SEÇÃO 02</span>
+          <h2>Custo da Parada vs. Investimento no Instrumento</h2>
+        </div>
+        <span class="mono sec-hint">Argumento prático para justificar compra B2B ou post técnico</span>
+      </div>
+
+      <div class="roi-grid">
+        <div class="roi-inputs">
+          <label class="roi-field">
+            <span>Equipamento em análise (Mercado Livre)</span>
+            <select id="roi-tool-select" class="draft-select"></select>
+          </label>
+          <div class="roi-two">
+            <label class="roi-field">
+              <span>Custo da hora parada (R$)</span>
+              <input type="number" id="roi-cost-hour" class="draft-input mono" value="2500" min="100" step="100" />
+            </label>
+            <label class="roi-field">
+              <span>Minutos evitados / mês</span>
+              <input type="number" id="roi-mins-saved" class="draft-input mono" value="45" min="5" step="5" />
+            </label>
+          </div>
+          <p class="roi-disclaimer">
+            Simulação ilustrativa baseada no preço médio de referência cadastrado no catálogo. Valores reais variam conforme planta, estoque e turno.
           </p>
-          <div class="hero-acoes">
-            <button type="button" class="bt bt-brasa" id="band-aff-btn">Configurar meus links meli.la</button>
-            <a href="#editorial" class="bt bt-contorno-creme">Ver os guias</a>
+        </div>
+
+        <div class="roi-output">
+          <div class="roi-metric">
+            <span class="filter-title">INVESTIMENTO DE REFERÊNCIA</span>
+            <strong id="roi-price" class="mono">R$ 2.128</strong>
+          </div>
+          <div class="roi-metric">
+            <span class="filter-title">ECONOMIA MENSAL ESTIMADA</span>
+            <strong id="roi-savings" class="mono cobalt">R$ 1.875</strong>
+          </div>
+          <div class="roi-metric roi-metric-wide">
+            <span class="filter-title">PONTO DE EQUILÍBRIO</span>
+            <strong id="roi-breakeven" class="mono">51 minutos de linha salva pagam o equipamento.</strong>
+            <div class="roi-bar-track"><div class="roi-bar-fill" id="roi-bar-fill"></div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PRODUTOS DO MERCADO LIVRE (GRADE 4 COLUNAS LIMPA) -->
-    <section class="bloco" id="produtos" aria-label="Produtos indicados no Mercado Livre">
-      <div class="cabeca cabeca-filtros">
+    <!-- SEÇÃO 03: DIÁRIO DE BANCADA & NOTÍCIAS (GRADE JORNALÍSTICA ASSIMÉTRICA) -->
+    <section class="paper-section" id="diario" aria-label="Guias técnicos e notícias industriais">
+      <div class="section-bar">
         <div>
-          <h2>O que eu indico</h2>
-          <p class="sub-secao">Anúncios e catálogos reais do Mercado Livre Brasil (referência dez/2026).</p>
+          <span class="sec-code">SEÇÃO 03</span>
+          <h2>Diário de Bancada &amp; Radar do Setor</h2>
         </div>
-        <div class="filtros" id="prod-filters" role="tablist" aria-label="Filtrar produtos por área"></div>
-      </div>
-      <div class="grade-prod" id="products-grid"></div>
-    </section>
-
-    <!-- GUIAS TÉCNICOS & NOTÍCIAS DO SETOR -->
-    <section class="bloco" id="editorial" aria-label="Dicas e notícias do setor industrial">
-      <div class="cabeca cabeca-filtros">
-        <div>
-          <h2>Guias &amp; notícias do setor</h2>
-          <p class="sub-secao">Leitura rápida para aplicar no próximo turno ou transformar em post no LinkedIn.</p>
-        </div>
-        <div class="filtros" role="tablist" aria-label="Filtrar artigos">
-          <button type="button" class="filtro ativo" data-art-filter="all">Tudo</button>
-          <button type="button" class="filtro" data-art-filter="tip">Dicas</button>
-          <button type="button" class="filtro" data-art-filter="news">Notícias</button>
+        <div class="view-switch" role="group" aria-label="Filtrar publicações">
+          <button type="button" class="view-btn active" data-art-filter="all">Todos</button>
+          <button type="button" class="view-btn" data-art-filter="tip">Dicas</button>
+          <button type="button" class="view-btn" data-art-filter="news">Notícias</button>
         </div>
       </div>
-      <div class="grade-artigos" id="articles-grid"></div>
+
+      <div class="journal-layout" id="journal-layout"></div>
     </section>
 
-    <!-- BANNER FINAL: OPERAÇÃO DE AFILIADOS MERCADO LIVRE -->
-    <section class="bloco" id="operacao" aria-label="Configurar links de afiliado">
-      <div class="convite convite-operacao">
-        <div class="convite-txt">
-          <h2>Quer trocar pelos seus links meli.la?</h2>
-          <p>Cole seu encurtador oficial de afiliado do Mercado Livre em cada ferramenta. Os botões do site atualizam na hora e o que você salvar fica guardado no seu navegador.</p>
-          <div class="hero-acoes">
-            <button type="button" class="bt bt-brasa" id="bottom-aff-btn">Abrir painel de afiliado</button>
-            <button type="button" class="bt bt-vidro" id="bottom-saved-btn"><span>Ver salvos (<span id="saved-count-inline">0</span>)</span></button>
+    <!-- SEÇÃO 04: ESTAÇÃO DE OPERAÇÃO INLINE (meli.la + ESTÚDIO LINKEDIN COM PRÉVIA REAL) -->
+    <section class="station-section" id="estacao" aria-label="Estação de afiliado Mercado Livre e estúdio LinkedIn">
+      <div class="station-inner">
+        <div class="section-bar section-bar-dark">
+          <div>
+            <span class="sec-code ochre">SEÇÃO 04 · OPERAÇÃO</span>
+            <h2>Gerenciador de Links meli.la &amp; Estúdio LinkedIn</h2>
           </div>
+          <span class="mono station-status" id="aff-status-count">0 / 18 links ativos</span>
         </div>
-        <div class="convite-arte" aria-hidden="true">
-          <img id="banner-yard-img" src="assets/bg_crane_lateral.jpg" alt="" />
+
+        <div class="station-grid">
+          <!-- COLUNA ESQUERDA: GESTOR meli.la -->
+          <div class="station-panel">
+            <div class="panel-head-row">
+              <h3>Links de afiliado (Mercado Livre)</h3>
+              <div class="panel-mini-actions">
+                <button type="button" class="btn-wire-light btn-xs" id="export-aff-btn">Exportar JSON</button>
+                <button type="button" class="btn-wire-light btn-xs" id="reset-aff-btn">Restaurar</button>
+              </div>
+            </div>
+            <p class="station-help">
+              Abra o anúncio, gere seu link curto <code>meli.la</code> na barra de afiliados do Mercado Livre e salve aqui. Todos os botões do catálogo e do comparativo passam a usar seu link imediatamente (salvo localmente neste navegador).
+            </p>
+            <div class="aff-list" id="aff-list"></div>
+          </div>
+
+          <!-- COLUNA DIREITA: ESTÚDIO LINKEDIN COM PRÉVIA DE FEED -->
+          <div class="station-panel">
+            <div class="panel-head-row">
+              <h3>Estúdio de Post B2B (LinkedIn)</h3>
+              <button type="button" class="btn-ochre btn-xs" id="li-copy-btn">Copiar texto</button>
+            </div>
+            <div class="li-controls">
+              <label class="roi-field dark-field">
+                <span>Conteúdo base</span>
+                <select id="li-item-select" class="draft-select dark-input"></select>
+              </label>
+              <label class="roi-field dark-field">
+                <span>Estrutura</span>
+                <select id="li-tone-select" class="draft-select dark-input">
+                  <option value="autoridade">Problema de campo → Critério técnico</option>
+                  <option value="comparativo">Checklist de compra industrial</option>
+                  <option value="seguranca">Risco operacional &amp; NR-10</option>
+                </select>
+              </label>
+            </div>
+
+            <textarea id="li-post-editor" class="li-editor" aria-label="Editor do post para LinkedIn"></textarea>
+
+            <div class="li-preview">
+              <div class="li-preview-head">
+                <span class="li-avatar">KL</span>
+                <div>
+                  <strong>Seu Perfil no LinkedIn</strong>
+                  <small>Prévia visual · link recomendado no 1º comentário</small>
+                </div>
+              </div>
+              <pre id="li-preview-text" class="li-preview-body"></pre>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- RODAPÉ EM 3 COLUNAS -->
-  <footer class="rodape">
-    <div class="rodape-cols">
+  <!-- COLOFÃO / RODAPÉ ARQUITETÔNICO 4 COLUNAS -->
+  <footer class="colophon">
+    <div class="colophon-grid">
       <div>
-        <div class="marca rodape-marca">
-          <span>BANCADA</span><span class="marca-dot">.</span><span class="marca-sub">IND</span>
+        <div class="wordmark wordmark-footer">
+          <span class="wm-box">BI</span>
+          <span class="wm-text">
+            <strong>BANCADA IND</strong>
+            <small>ÍNDICE TÉCNICO</small>
+          </span>
         </div>
-        <p class="rodape-desc">
-          Ferramentas industriais, guias práticos de manutenção, notícias do setor e links curados do Mercado Livre.
+        <p class="col-note">
+          Curadoria independente de ferramentas industriais, instrumentação e manutenção aplicada, integrada ao fluxo editorial do LinkedIn.
         </p>
       </div>
-
-      <div class="rodape-links">
-        <a href="#trilhas">Trilhas por área</a>
-        <a href="#produtos">Produtos no ML</a>
-        <a href="#editorial">Guias técnicos</a>
-        <a href="#operacao">Painel meli.la</a>
-        <button type="button" class="rodape-link-bt" id="footer-li-btn">Gerador LinkedIn</button>
-        <button type="button" class="rodape-link-bt" id="footer-saved-btn">Itens salvos</button>
+      <div>
+        <span class="col-title">SEÇÕES</span>
+        <ul class="col-list">
+          <li><a href="#catalogo">Catálogo Técnico (18 itens)</a></li>
+          <li><a href="#roi">Cálculo de Parada</a></li>
+          <li><a href="#diario">Diário de Bancada</a></li>
+          <li><a href="#estacao">Estação meli.la &amp; LinkedIn</a></li>
+        </ul>
       </div>
-
-      <div class="redes">
-        <button type="button" class="rede-bt" id="social-li-btn" title="Gerar post pro LinkedIn" aria-label="LinkedIn">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.94 8.5H3.56V19h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 12.66c0-3.15-1.68-4.62-3.93-4.62-1.81 0-2.62.99-3.07 1.69V8.5H10.1c.04.92 0 10.5 0 10.5h3.34v-5.86c0-.31.02-.63.12-.85.25-.63.82-1.28 1.78-1.28 1.26 0 1.76.96 1.76 2.37V19h3.34v-6.34z"></path></svg>
-        </button>
-        <a href="https://github.com/kelvynleandrodev/bancada-ind" target="_blank" rel="noopener noreferrer" class="rede-bt" title="Código no GitHub" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.9-1.3 2.74-1.03 2.74-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"></path></svg>
-        </a>
-        <button type="button" class="rede-bt" id="social-aff-btn" title="Configurar links de afiliado" aria-label="Configurar links">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
-        </button>
+      <div>
+        <span class="col-title">PROJETO</span>
+        <ul class="col-list">
+          <li><a href="https://github.com/kelvynleandrodev/bancada-ind" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></li>
+          <li><a href="https://www.mercadolivre.com.br/l/afiliados-home" target="_blank" rel="noopener noreferrer">Afiliados Mercado Livre ↗</a></li>
+          <li><a href="https://vercel.com/new" target="_blank" rel="noopener noreferrer">Importar na Vercel ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="col-title">TRANSPARÊNCIA</span>
+        <p class="col-note">
+          Preços exibidos são faixas aproximadas pesquisadas em dez/2026. Compras qualificadas feitas em até 24h após o clique em links de afiliado <code>meli.la</code> podem gerar comissão sem custo extra ao comprador.
+        </p>
       </div>
     </div>
-
-    <p class="miudo">
-      Transparência: os preços exibidos são referências aproximadas pesquisadas em dezembro/2026 e mudam conforme vendedor e estoque. Ao configurar seu link <code>meli.la</code> do Programa de Afiliados do Mercado Livre, compras qualificadas realizadas em até 24h após o clique podem gerar comissão sem custo extra para quem compra.
-    </p>
   </footer>
 
-  <!-- MODAL DE BUSCA -->
-  <div class="modal-backdrop" id="search-modal" hidden>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="search-title">
-      <div class="modal-head">
-        <h3 id="search-title">Buscar no catálogo e nos guias</h3>
-        <button type="button" class="modal-close" data-close="search-modal" aria-label="Fechar">✕</button>
-      </div>
-      <div class="search-wrap">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
-        <input type="search" id="global-search-input" placeholder="Ex.: Fluke, Minipa, torquímetro, termografia, vibração..." autocomplete="off" />
-      </div>
-      <div class="search-results" id="search-results"></div>
+  <!-- BANDEJA FLUTUANTE DE COMPARAÇÃO (APARECE APENAS QUANDO >= 1 ITEM MARCADO) -->
+  <div class="compare-tray" id="compare-tray" hidden>
+    <div class="compare-tray-info">
+      <strong class="mono" id="compare-tray-count">0 selecionados</strong>
+      <span>Compare especificações e faixas de preço lado a lado (máx. 3)</span>
+    </div>
+    <div class="compare-tray-actions">
+      <button type="button" class="btn-wire-light btn-xs" id="compare-clear-btn">Limpar</button>
+      <button type="button" class="btn-ochre btn-xs" id="compare-open-btn">Comparar agora</button>
     </div>
   </div>
 
-  <!-- MODAL DE LEITURA (GUIAS / NOTÍCIAS) -->
-  <div class="modal-backdrop" id="reader-modal" hidden>
-    <div class="modal-card modal-reader" role="dialog" aria-modal="true" aria-labelledby="reader-eyebrow">
-      <div class="modal-head">
-        <span class="kicker-modal" id="reader-eyebrow">GUIA TÉCNICO</span>
-        <button type="button" class="modal-close" data-close="reader-modal" aria-label="Fechar">✕</button>
-      </div>
-      <div id="reader-content"></div>
-    </div>
-  </div>
-
-  <!-- DRAWER DO OPERADOR: LINKS meli.la, GERADOR LINKEDIN & SALVOS -->
-  <div class="drawer-backdrop" id="hub-drawer" hidden>
-    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="hub-title">
-      <div class="modal-head">
+  <!-- MODAL: COMPARADOR LADO A LADO -->
+  <div class="modal-backdrop" id="compare-modal" hidden>
+    <div class="modal-sheet modal-sheet-wide" role="dialog" aria-modal="true" aria-labelledby="compare-title">
+      <div class="sheet-head">
         <div>
-          <span class="kicker-modal">OPERAÇÃO</span>
-          <h3 id="hub-title">Links meli.la &amp; LinkedIn</h3>
+          <span class="sec-code">COMPARATIVO TÉCNICO</span>
+          <h3 id="compare-title">Comparação lado a lado</h3>
         </div>
-        <button type="button" class="modal-close" data-close="hub-drawer" aria-label="Fechar">✕</button>
+        <button type="button" class="sheet-close" data-close="compare-modal" aria-label="Fechar">✕</button>
       </div>
-      <div class="drawer-tabs">
-        <button type="button" class="drawer-tab ativa" data-drawer-tab="links">Links meli.la</button>
-        <button type="button" class="drawer-tab" data-drawer-tab="linkedin">Post LinkedIn</button>
-        <button type="button" class="drawer-tab" data-drawer-tab="saved">Salvos</button>
+      <div id="compare-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: LEITOR DE ARTIGOS -->
+  <div class="modal-backdrop" id="reader-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="reader-eyebrow">
+      <div class="sheet-head">
+        <span class="sec-code" id="reader-eyebrow">GUIA DE BANCADA</span>
+        <button type="button" class="sheet-close" data-close="reader-modal" aria-label="Fechar">✕</button>
       </div>
-      <div class="drawer-body" id="drawer-body"></div>
-    </aside>
+      <div id="reader-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: ITENS SALVOS -->
+  <div class="modal-backdrop" id="saved-modal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="saved-title">
+      <div class="sheet-head">
+        <div>
+          <span class="sec-code">LISTA DE BANCADA</span>
+          <h3 id="saved-title">Itens salvos</h3>
+        </div>
+        <button type="button" class="sheet-close" data-close="saved-modal" aria-label="Fechar">✕</button>
+      </div>
+      <div id="saved-body"></div>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

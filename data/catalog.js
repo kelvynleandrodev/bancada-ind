@@ -104,6 +104,8 @@ window.BANCADA_DATA = {
     // ==================== TRILHA 01: MEDIÇÃO & ELÉTRICA ====================
     {
       id: 'ml-minipa-et2042f',
+      priceNum: 310,
+      partCode: 'MLB23529450',
       trackId: 'medicao',
       type: 'product',
       brand: 'Minipa',
@@ -120,6 +122,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-fluke-117',
+      priceNum: 1821,
+      partCode: 'LISTA-F117',
       trackId: 'medicao',
       type: 'product',
       brand: 'Fluke',
@@ -134,6 +138,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-fluke-302plus',
+      priceNum: 1320,
+      partCode: 'MLB21090756',
       trackId: 'medicao',
       type: 'product',
       brand: 'Fluke',
@@ -148,6 +154,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-fluke-1507',
+      priceNum: 6620,
+      partCode: 'MLB22801007',
       trackId: 'medicao',
       type: 'product',
       brand: 'Fluke',
@@ -162,6 +170,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-tramontina-nr10',
+      priceNum: 186,
+      partCode: 'MLB77221382',
       trackId: 'medicao',
       type: 'product',
       brand: 'Tramontina PRO',
@@ -215,6 +225,8 @@ window.BANCADA_DATA = {
     // ==================== TRILHA 02: MANUTENÇÃO MECÂNICA ====================
     {
       id: 'ml-tramontina-torq-200',
+      priceNum: 685,
+      partCode: 'MLB44049334',
       trackId: 'mecanica',
       type: 'product',
       brand: 'Tramontina PRO',
@@ -229,6 +241,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-dewalt-dcf896',
+      priceNum: 1775,
+      partCode: 'MLB51865614',
       trackId: 'mecanica',
       type: 'product',
       brand: 'DeWalt',
@@ -243,6 +257,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-mitutoyo-paquimetro',
+      priceNum: 840,
+      partCode: 'MLB42195716',
       trackId: 'mecanica',
       type: 'product',
       brand: 'Mitutoyo',
@@ -257,6 +273,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-gedore-red-100',
+      priceNum: 815,
+      partCode: 'MLBU3104113470',
       trackId: 'mecanica',
       type: 'product',
       brand: 'Gedore Red',
@@ -291,6 +309,8 @@ window.BANCADA_DATA = {
     // ==================== TRILHA 03: TERMOGRAFIA & PREDITIVA ====================
     {
       id: 'ml-unit-uti260b',
+      priceNum: 2128,
+      partCode: 'MLB25908475',
       trackId: 'preditiva',
       type: 'product',
       brand: 'UNI-T',
@@ -306,6 +326,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-fluke-62max',
+      priceNum: 610,
+      partCode: 'MLB6247842438',
       trackId: 'preditiva',
       type: 'product',
       brand: 'Fluke',
@@ -320,6 +342,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-minipa-mva400',
+      priceNum: 2273,
+      partCode: 'MLBU3928459262',
       trackId: 'preditiva',
       type: 'product',
       brand: 'Minipa',
@@ -372,6 +396,8 @@ window.BANCADA_DATA = {
     // ==================== TRILHA 04: ELETRÔNICA & BANCADA ====================
     {
       id: 'ml-rigol-ds1104z',
+      priceNum: 5420,
+      partCode: 'MLB29263398',
       trackId: 'eletronica',
       type: 'product',
       brand: 'Rigol',
@@ -386,6 +412,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-hikari-hk939',
+      priceNum: 1599,
+      partCode: 'MLB1566582671',
       trackId: 'eletronica',
       type: 'product',
       brand: 'Hikari',
@@ -400,6 +428,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-minipa-mps3005b',
+      priceNum: 899,
+      partCode: 'LISTA-MPS3005',
       trackId: 'eletronica',
       type: 'product',
       brand: 'Minipa',
@@ -434,6 +464,8 @@ window.BANCADA_DATA = {
     // ==================== TRILHA 05: AUTOMAÇÃO & REDES ====================
     {
       id: 'ml-fluke-linkiq',
+      priceNum: 15072,
+      partCode: 'MLB44965825',
       trackId: 'automacao',
       type: 'product',
       brand: 'Fluke Networks',
@@ -448,6 +480,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-fluke-2052',
+      priceNum: 0,
+      partCode: 'MLB40348607',
       trackId: 'automacao',
       type: 'product',
       brand: 'Fluke',
@@ -462,6 +496,8 @@ window.BANCADA_DATA = {
     },
     {
       id: 'ml-tramontina-torq-50',
+      priceNum: 570,
+      partCode: 'MLB43203296',
       trackId: 'automacao',
       type: 'product',
       brand: 'Tramontina PRO',

@@ -155,7 +155,7 @@
     render(dt) {
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.cw, this.ch);
-      ctx.fillStyle = '#0b0d10';
+      ctx.fillStyle = '#0e1115';
       ctx.fillRect(0, 0, this.cw, this.ch);
 
       const easeT = easeInOutCubic(this.transitionProgress);
@@ -174,10 +174,10 @@
 
       // Vinheta atmosférica leve (o gradiente principal de leitura fica no CSS do hero)
       const vg = ctx.createLinearGradient(0, 0, 0, this.ch);
-      vg.addColorStop(0.0, 'rgba(11, 13, 16, 0.28)');
-      vg.addColorStop(0.45, 'rgba(11, 13, 16, 0.02)');
-      vg.addColorStop(0.82, 'rgba(11, 13, 16, 0.16)');
-      vg.addColorStop(1.0, 'rgba(11, 13, 16, 0.72)');
+      vg.addColorStop(0.0, 'rgba(14, 17, 21, 0.28)');
+      vg.addColorStop(0.45, 'rgba(14, 17, 21, 0.02)');
+      vg.addColorStop(0.82, 'rgba(14, 17, 21, 0.16)');
+      vg.addColorStop(1.0, 'rgba(14, 17, 21, 0.72)');
       ctx.fillStyle = vg;
       ctx.fillRect(0, 0, this.cw, this.ch);
     }
@@ -301,12 +301,12 @@
       if (isPrimary) this.setStatus(statusLabel);
 
       // Marcadores discretos e elegantes no chão para Ponto A e Ponto B
-      this.drawYardWaypoint(ctx, px(nA), py(0.602), 'A', 'ORIGEM', box.w * 0.011, p < 0.26);
-      this.drawYardWaypoint(ctx, px(nB), py(0.66), 'B', 'DOCA', box.w * 0.012, p >= 0.54 && p < 0.80);
+      this.drawYardWaypoint(ctx, px(nA), py(0.575), 'A', 'ORIGEM', box.w * 0.011, p < 0.26);
+      this.drawYardWaypoint(ctx, px(nB), py(0.615), 'B', 'DOCA', box.w * 0.012, p >= 0.54 && p < 0.80);
 
       // Linha tracejada sutil do percurso aéreo A -> B
       ctx.save();
-      ctx.strokeStyle = 'rgba(255, 196, 107, 0.16)';
+      ctx.strokeStyle = 'rgba(232, 163, 23, 0.16)';
       ctx.lineWidth = Math.max(1, box.w * 0.0012);
       ctx.setLineDash([6, 8]);
       ctx.beginPath();
@@ -446,7 +446,7 @@
       const th = 14 * perspScale;
       ctx.fillStyle = '#252927';
       ctx.fillRect(hoistAnchorX - tw * 0.5, hoistAnchorY - th * 0.35, tw, th);
-      ctx.fillStyle = '#ff8a32';
+      ctx.fillStyle = '#e8a317';
       ctx.fillRect(hoistAnchorX - tw * 0.32, hoistAnchorY - th * 0.1, tw * 0.64, 2.2 * perspScale);
       ctx.restore();
 
@@ -549,7 +549,7 @@
     drawYardWaypoint(ctx, x, y, letter, caption, radius, active) {
       const r = Math.max(10, radius);
       ctx.save();
-      const col = active ? '255, 168, 76' : '245, 176, 65';
+      const col = active ? '232, 163, 23' : '245, 176, 65';
       // Halo
       const g = ctx.createRadialGradient(x, y, 2, x, y, r * 2.8);
       g.addColorStop(0, `rgba(${col}, ${active ? 0.35 : 0.16})`);
@@ -600,7 +600,7 @@
       // Pórtico metálico
       ctx.save();
       ctx.fillStyle = '#181c1a';
-      ctx.strokeStyle = 'rgba(255, 196, 107, 0.35)';
+      ctx.strokeStyle = 'rgba(232, 163, 23, 0.35)';
       ctx.lineWidth = 1.5 * s;
       // Colunas
       ctx.fillRect(gateX - gateW * 0.5, deckY - gateH, 12 * s, gateH + 74 * s);
@@ -612,13 +612,13 @@
 
       // LED indicador de leitura
       const scanPulse = 0.55 + 0.45 * Math.sin(t * 6.0);
-      ctx.fillStyle = `rgba(255, 196, 107, ${scanPulse})`;
+      ctx.fillStyle = `rgba(232, 163, 23, ${scanPulse})`;
       ctx.fillRect(gateX - 18 * s, deckY - gateH - 9 * s, 36 * s, 5 * s);
 
       // Cortina de feixe laser verde-lima
       const laserGrad = ctx.createLinearGradient(gateX, deckY - gateH + 8 * s, gateX, deckY);
-      laserGrad.addColorStop(0, `rgba(255, 196, 107, ${0.42 * scanPulse})`);
-      laserGrad.addColorStop(1, `rgba(255, 196, 107, ${0.06 * scanPulse})`);
+      laserGrad.addColorStop(0, `rgba(232, 163, 23, ${0.42 * scanPulse})`);
+      laserGrad.addColorStop(1, `rgba(232, 163, 23, ${0.06 * scanPulse})`);
       ctx.fillStyle = laserGrad;
       ctx.beginPath();
       ctx.moveTo(gateX - 4 * s, deckY - gateH + 8 * s);
@@ -710,7 +710,7 @@
         ctx.strokeStyle = 'rgba(255,255,255,0.12)';
         ctx.lineWidth = 1;
         ctx.strokeRect(x - w * 0.5, deckY - h, w, h);
-        ctx.fillStyle = '#ff8a32';
+        ctx.fillStyle = '#e8a317';
         ctx.fillRect(x - w * 0.36, deckY - h + 10 * s, 24 * s, 5 * s);
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
         ctx.fillRect(x - w * 0.36, deckY - h + 20 * s, 38 * s, 3 * s);
@@ -821,7 +821,7 @@
       // Pedestal
       ctx.fillStyle = '#181b1a';
       ctx.fillRect(base.x - 18 * s, base.y - 8 * s, 36 * s, 26 * s);
-      ctx.fillStyle = '#ff8a32';
+      ctx.fillStyle = '#e8a317';
       ctx.fillRect(base.x - 12 * s, base.y - 2 * s, 24 * s, 3.5 * s);
 
       // Braço 1
@@ -846,7 +846,7 @@
       ctx.moveTo(elbowX, elbowY);
       ctx.lineTo(target.x, target.y);
       ctx.stroke();
-      ctx.strokeStyle = '#e88b35';
+      ctx.strokeStyle = '#d69514';
       ctx.lineWidth = 3 * s;
       ctx.beginPath();
       ctx.moveTo(lerp(elbowX, target.x, 0.2), lerp(elbowY, target.y, 0.2));
@@ -899,7 +899,7 @@
       // Coluna-mastro vertical do transelevador conectada do trilho superior ao piso do corredor
       ctx.fillStyle = 'rgba(34, 41, 40, 0.88)';
       ctx.fillRect(craneX - 4 * s, aisleTopY, 8 * s, aisleBotY - aisleTopY);
-      ctx.fillStyle = 'rgba(255, 196, 107, 0.48)';
+      ctx.fillStyle = 'rgba(232, 163, 23, 0.48)';
       ctx.fillRect(craneX - 1.5 * s, aisleTopY, 3 * s, aisleBotY - aisleTopY);
       // Carro elevador vertical deslizando no mastro
       const liftY = lerp(aisleTopY + 34 * s, aisleBotY - 38 * s, 0.5 + 0.5 * Math.sin(t * 0.65));
@@ -910,7 +910,7 @@
       // Carro superior apoiado sobre o trilho
       ctx.fillStyle = '#1b201f';
       ctx.fillRect(craneX - 16 * s, railY - 6 * s, 32 * s, 14 * s);
-      ctx.fillStyle = '#ff8a32';
+      ctx.fillStyle = '#e8a317';
       ctx.fillRect(craneX - 11 * s, railY - 1 * s, 22 * s, 3 * s);
       ctx.restore();
 
@@ -927,8 +927,8 @@
       ctx.save();
       // Cone de luz LED direcional no piso
       const beamG = ctx.createLinearGradient(x, y, x + dir * 135 * s, y);
-      beamG.addColorStop(0, 'rgba(255, 196, 107, 0.30)');
-      beamG.addColorStop(1, 'rgba(255, 196, 107, 0)');
+      beamG.addColorStop(0, 'rgba(232, 163, 23, 0.30)');
+      beamG.addColorStop(1, 'rgba(232, 163, 23, 0)');
       ctx.fillStyle = beamG;
       ctx.beginPath();
       ctx.moveTo(x + dir * 48 * s, y - 6 * s);
@@ -947,7 +947,7 @@
       // Chassi AGV baixo
       ctx.fillStyle = '#1b1f1e';
       ctx.fillRect(x - 58 * s, y - 22 * s, 116 * s, 26 * s);
-      ctx.fillStyle = '#ff8a32';
+      ctx.fillStyle = '#e8a317';
       ctx.fillRect(x - 52 * s, y - 10 * s, 104 * s, 3.5 * s);
       // Rodas
       ctx.fillStyle = '#0d0f0e';

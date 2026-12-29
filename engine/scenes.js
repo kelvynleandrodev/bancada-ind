@@ -155,7 +155,7 @@
     render(dt) {
       const ctx = this.ctx;
       ctx.clearRect(0, 0, this.cw, this.ch);
-      ctx.fillStyle = '#0e1115';
+      ctx.fillStyle = '#0c1f20';
       ctx.fillRect(0, 0, this.cw, this.ch);
 
       const easeT = easeInOutCubic(this.transitionProgress);
@@ -172,12 +172,12 @@
       this.drawScene(this.scenes[this.currentIndex], dt, true);
       ctx.restore();
 
-      // Vinheta atmosférica leve (o gradiente principal de leitura fica no CSS do hero)
+      // Vinheta atmosférica em petróleo profundo integrada ao hero editorial
       const vg = ctx.createLinearGradient(0, 0, 0, this.ch);
-      vg.addColorStop(0.0, 'rgba(14, 17, 21, 0.28)');
-      vg.addColorStop(0.45, 'rgba(14, 17, 21, 0.02)');
-      vg.addColorStop(0.82, 'rgba(14, 17, 21, 0.16)');
-      vg.addColorStop(1.0, 'rgba(14, 17, 21, 0.72)');
+      vg.addColorStop(0.0, 'rgba(10, 27, 28, 0.42)');
+      vg.addColorStop(0.32, 'rgba(10, 27, 28, 0.06)');
+      vg.addColorStop(0.75, 'rgba(10, 27, 28, 0.18)');
+      vg.addColorStop(1.0, 'rgba(10, 27, 28, 0.78)');
       ctx.fillStyle = vg;
       ctx.fillRect(0, 0, this.cw, this.ch);
     }
